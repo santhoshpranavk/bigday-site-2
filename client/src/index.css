@@ -1,0 +1,193 @@
+:root {
+  --color-paper: #FAF6ED;
+  --color-paper-alt: #F1ECDF;
+  --color-ink: #241F1A;
+  --color-ink-soft: #5B5449;
+  --color-green: #2E4034;
+  --color-green-deep: #1E2C24;
+  --color-rose-deep: #9C5C68;
+  --color-gold: #B08D57;
+  --border-hairline: rgba(36, 31, 26, 0.14);
+  
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+/* Eyebrow & Button uppercase styling rules */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-rose-deep);
+}
+
+.btn-caps {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-green);
+  color: #FAF6ED;
+  border: 1px solid var(--color-green);
+  padding: 12px 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-green-deep);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-green);
+  border: 1px solid var(--color-green);
+  padding: 12px 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-paper-alt);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.btn-rose {
+  background-color: var(--color-rose-deep);
+  color: #FAF6ED;
+  border: 1px solid var(--color-rose-deep);
+  padding: 12px 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn-rose:hover {
+  background-color: #834B56;
+  border-color: var(--color-gold);
+}
+
+/* Deckled / Torn paper card effect */
+.deckled-card {
+  background-color: var(--color-paper);
+  border: 1px solid var(--border-hairline);
+  position: relative;
+  /* Notched corners deckled effect */
+  clip-path: polygon(
+    0 4px, 4px 0,
+    calc(100% - 4px) 0, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 0 calc(100% - 4px)
+  );
+  box-shadow: 0 4px 18px rgba(36, 31, 26, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.deckled-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(36, 31, 26, 0.08);
+  border-color: var(--color-gold);
+}
+
+/* Specimen tag */
+.specimen-tag {
+  font-family: monospace, var(--font-sans);
+  font-size: 10px;
+  color: var(--color-ink-soft);
+  letter-spacing: 0.12em;
+  background-color: var(--color-paper-alt);
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 1px;
+}
+
+/* Utility scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 3px;
+}
+
+/* Responsive Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
